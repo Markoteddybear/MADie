@@ -114,9 +114,18 @@ in when confirmed:
 5. **Physical address** for `LocalBusiness` schema and credibility (currently "Johannesburg").
 6. **Case studies + team.** The biggest content gaps. `/insights`, `/about` and
    `/case-studies` were deliberately deferred until there's content to fill them.
-7. **Artwork provenance + POPIA privacy policy.** Confirm commercial-use terms for the
-   AI-generated imagery; add a privacy policy once the form collects personal data (required
-   in SA).
+7. **Artwork provenance.** Confirm commercial-use terms for the AI-generated imagery before
+   publishing a public site.
+8. **Privacy policy — two blanks to fill.** `privacy.html` is written and POPIA-aligned, but
+   `build.py`'s `build_privacy()` has two bracketed `[to be confirmed]` placeholders that must
+   be completed before launch: (a) the **registered company name + registration number**, and
+   (b) the **Information Officer's name** (POPIA requires one; it defaults to the head of the
+   organisation). Fill those in and rebuild. Consider having the final text reviewed by someone
+   familiar with POPIA — I've written a sound template, not legal advice.
+
+### Domain
+Canonical domain is the apex **`madie.co.za`** (set in `CNAME`, the JSON-LD, and every page's
+`<link rel="canonical">`). Point `www` at it with a redirect at your registrar or host.
 
 ## Suggested production step
 

@@ -80,7 +80,7 @@ FOOTER = '''<footer class="footer">
     </div>
     <div class="footer__base">
       <span>&copy; <span id="year">2026</span> MADie &middot; Boutique technology consultancy</span>
-      <span>Transforming information into innovation</span>
+      <span><a href="privacy.html">Privacy policy</a> &middot; Transforming information into innovation</span>
     </div>
   </div>
 </footer>'''
@@ -92,7 +92,7 @@ JSONLD = '''<script type="application/ld+json">
   "name": "MADie",
   "slogan": "Out of your mind solutions",
   "description": "A boutique technology consultancy for organisations that have outgrown off-the-shelf software \\u2014 designing bespoke digital, AI and operational technology solutions around the way your business actually works.",
-  "url": "https://www.madie.co.za/",
+  "url": "https://madie.co.za/",
   "email": "hello@madie.co.za",
   "telephone": "+27-79-696-1533",
   "areaServed": "ZA",
@@ -101,10 +101,13 @@ JSONLD = '''<script type="application/ld+json">
 }
 </script>'''
 
-def head(title, desc, page_class, active, preload=None):
+SITE_URL = "https://madie.co.za"
+
+def head(title, desc, page_class, active, preload=None, canon=None):
     pl = ""
     if preload:
         pl = f'\n  <link rel="preload" as="image" href="{preload}" fetchpriority="high">'
+    canon = canon or SITE_URL + "/"
     return f'''<!DOCTYPE html>
 <html lang="en-ZA">
 <head>
@@ -113,12 +116,14 @@ def head(title, desc, page_class, active, preload=None):
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <meta name="theme-color" content="#14132A">
+  <link rel="canonical" href="{canon}">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/favicon-180.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image" content="{SITE_URL}/assets/og-image.png">
+  <meta property="og:url" content="{canon}">
   <meta property="og:locale" content="en_ZA">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/Poppins-300.woff2" as="font" type="font/woff2" crossorigin>
@@ -133,7 +138,8 @@ def head(title, desc, page_class, active, preload=None):
 <main id="main">'''
 
 def page(fname, title, desc, page_class, active, main, preload=None):
-    html = head(title, desc, page_class, active, preload) + "\n" + main + "\n</main>\n" + FOOTER + '\n<script src="assets/site.js" defer></script>\n</body>\n</html>\n'
+    canon = SITE_URL + "/" + ("" if fname == "index.html" else fname)
+    html = head(title, desc, page_class, active, preload, canon) + "\n" + main + "\n</main>\n" + FOOTER + '\n<script src="assets/site.js" defer></script>\n</body>\n</html>\n'
     with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
         f.write(html)
     print("wrote", fname, len(html), "bytes")
@@ -229,6 +235,7 @@ def build():
     build_how()
     build_industries()
     build_contact()
+    build_privacy()
 
 # ------------------------------------------------------------------ HOME
 def build_index():
@@ -556,6 +563,7 @@ def build_contact():
           <button class="cta" type="submit">Send enquiry <span class="cta-arrow">&rarr;</span></button>
         </div>
         <p class="form__status" role="status" aria-live="polite"></p>
+        <p class="form__consent">By sending this enquiry you consent to MADie processing the details above in order to respond to you. We store them securely, never share them, and you can ask us to delete them at any time. See our <a href="privacy.html">privacy&nbsp;policy</a>.</p>
       </form>
       <aside class="form__aside">
         <div class="callout">
@@ -580,6 +588,96 @@ def build_contact():
          "Start a conversation with MADie. Call +27 79 696 1533 or send an enquiry — we give an honest first assessment before you commit to anything.",
          "page-inner", "contact.html", "\n".join([hero, form_block]),
          preload="assets/art/infra-light.webp")
+
+def build_privacy():
+    hero = subhero("Legal &middot; POPIA",
+      "Privacy<br><b>policy.</b>",
+      "How MADie collects, uses and protects your personal information, in line with South Africa's Protection of Personal Information Act (POPIA).")
+
+    body = f'''<section class="band">
+  <div class="wrap narrow legal">
+    <p class="updated">Last updated: 23 July 2026</p>
+
+    <h3>Who we are</h3>
+    <p>MADie (“we”, “us”, “our”) is a boutique technology consultancy based in
+    Johannesburg, South Africa. For the purposes of POPIA we are the <b>responsible party</b> for
+    the personal information described below.</p>
+    <p><b>Registered entity:</b> [Registered company name and registration number — to be
+    confirmed before launch].<br>
+    <b>Information Officer:</b> [Name — to be confirmed]. You can reach the Information Officer
+    using the contact details at the end of this policy.</p>
+
+    <h3>What we collect</h3>
+    <p>We only collect the personal information you choose to give us. Through the enquiry form on
+    this website, that is:</p>
+    <ul class="legal-list">
+      <li>your name;</li>
+      <li>your company or organisation (optional);</li>
+      <li>your email address;</li>
+      <li>the message you write describing your enquiry.</li>
+    </ul>
+    <p>We record the page the enquiry was sent from, and the date and time it was received. This
+    website sets <b>no advertising or tracking cookies</b> and uses no third-party analytics. Our
+    fonts are served from our own site, not a third party.</p>
+
+    <h3>Why we collect it, and our lawful basis</h3>
+    <p>We use these details for one purpose: to read your enquiry and respond to it. Processing is
+    justified under POPIA on the basis of your <b>consent</b> (given when you submit the form) and
+    our <b>legitimate interest</b> in replying to a business enquiry you have initiated. We do not
+    use your information for marketing without asking you separately first.</p>
+
+    <h3>How it is stored, and who can see it</h3>
+    <p>Enquiries are delivered to a private Google Workspace account and stored in Google Sheets,
+    and a notification is emailed to us. Google acts as our <b>operator</b> (processor) and stores
+    data on its secure infrastructure, which may be located outside South Africa. Where information
+    is transferred across borders, it remains protected by Google’s security measures and
+    contractual safeguards, consistent with POPIA’s conditions for trans-border information
+    flows. Access is limited to MADie personnel who need it to respond to you.</p>
+
+    <h3>How long we keep it</h3>
+    <p>We keep enquiry information only as long as needed to deal with your enquiry and any
+    engagement that follows from it, after which it is deleted or anonymised. If an enquiry does not
+    lead to further contact, we remove it within 24&nbsp;months. You may ask us to delete it sooner.</p>
+
+    <h3>Who we share it with</h3>
+    <p>We do not sell your personal information and we do not share it with third parties for their
+    own purposes. It is handled only by MADie and by Google as our operator, as described above.</p>
+
+    <h3>Your rights under POPIA</h3>
+    <p>As a data subject you have the right to:</p>
+    <ul class="legal-list">
+      <li>ask what personal information we hold about you, and request a copy;</li>
+      <li>ask us to correct or update information that is wrong or incomplete;</li>
+      <li>ask us to delete or destroy your information;</li>
+      <li>object to our processing of your information;</li>
+      <li>withdraw your consent at any time;</li>
+      <li>lodge a complaint with the Information Regulator.</li>
+    </ul>
+    <p>To exercise any of these, contact us using the details below. We will respond within a
+    reasonable period and at no charge for a reasonable request.</p>
+
+    <h3>Contact us</h3>
+    <p>For any privacy question, or to reach our Information Officer:</p>
+    <p><b>Email:</b> <a href="mailto:hello@madie.co.za">hello@madie.co.za</a><br>
+    <b>Telephone:</b> <a href="tel:+27796961533">+27&nbsp;79&nbsp;696&nbsp;1533</a><br>
+    <b>Location:</b> Johannesburg, South Africa</p>
+
+    <h3>Complaints to the Regulator</h3>
+    <p>If you are unhappy with how we have handled your information, you may complain to the
+    Information Regulator (South Africa): <a href="https://inforegulator.org.za" rel="noopener"
+    target="_blank">inforegulator.org.za</a>. Their current complaint channels are published on
+    that website.</p>
+
+    <h3>Changes to this policy</h3>
+    <p>We may update this policy from time to time. The date at the top shows when it was last
+    revised; the current version always lives at this address.</p>
+  </div>
+</section>'''
+
+    page("privacy.html",
+         "Privacy policy — MADie",
+         "How MADie collects, uses and protects your personal information under South Africa's POPIA.",
+         "page-inner page-legal", "privacy.html", "\n".join([hero, body]))
 
 def cta_band():
     return f'''<section class="band dark flame-host">
