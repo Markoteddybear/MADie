@@ -1,0 +1,15 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python (build.py is a local generator)
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
+.idea/
+
+# Local server logs / scratch
+*.log

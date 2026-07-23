@@ -1,0 +1,49 @@
+/* ===========================================================
+   MADie — design tokens
+   Sampled from the logo artwork, not invented. Do not drift.
+   =========================================================== */
+
+:root {
+  /* ---- colour -------------------------------------------------------- */
+  --madie-ink:      #272648;  /* wordmark navy. Body text, headings.       */
+  --madie-void:     #14132A;  /* deep field. Dark sections only.           */
+  --madie-violet:   #8744B5;  /* flame. Eyebrows, accents on light.        */
+  --madie-magenta:  #D6379E;  /* the bolt. Rules, one-per-view emphasis.   */
+  --madie-lilac:    #C9AEE8;  /* accent on dark. Headline emphasis.        */
+  --madie-paper:    #FCFCFD;  /* light background.                         */
+  --madie-mist:     #EFEEF5;  /* secondary surface, hairline fills.        */
+
+  --madie-body:     #4D4B73;  /* body copy on paper (AA at 16px+)          */
+  --madie-body-dk:  rgba(255,255,255,.80);  /* body copy on --madie-void   */
+  --madie-rule:     rgba(39,38,72,.16);
+  --madie-rule-dk:  rgba(255,255,255,.20);
+
+  /* ---- type ----------------------------------------------------------- */
+  --madie-display: 'Poppins', 'Century Gothic', system-ui, sans-serif;
+  --madie-serif:   'Source Serif 4', Charter, Georgia, serif;
+  --madie-mono:    'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Display weights actually used: 300 (light) and 600 (semibold). The
+     light/semibold pair inside one headline is the brand's type signature —
+     see "Two-weight headline" in the handover. Never use 400 or 700 display. */
+
+  /* ---- rhythm --------------------------------------------------------- */
+  --madie-measure: 68ch;      /* max line length for body copy             */
+  --madie-radius:  0;         /* the brand has no rounded corners          */
+}
+
+/* ---- measured contrast ratios (sRGB, computed not estimated) ----------
+   ink      on paper ....... 14.1:1   AA at any size
+   body     on paper .......  8.0:1   AA at any size
+   white    on void ........ 18.2:1   AA at any size
+   body-dk  on void ........ 11.8:1   AA at any size
+   lilac    on void .........  9.3:1   AA at any size
+   violet   on paper ........  5.8:1   AA at any size
+   magenta  on paper ........  4.2:1   large text only (>=24px, or 19px bold)
+   magenta  on void .........  4.2:1   large text only
+   violet   on void .........  3.0:1   NON-TEXT ONLY - do not set copy in it
+
+   Rule of thumb: magenta and violet are graphic accents. Body copy uses
+   --madie-body on light and --madie-body-dk on dark. On dark backgrounds
+   use --madie-lilac, never --madie-violet, for emphasised text.
+   ---------------------------------------------------------------------- */

@@ -1,0 +1,9 @@
+# Normalise line endings to LF for text; keep binaries untouched.
+* text=auto eol=lf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.ico  binary
+*.woff2 binary
